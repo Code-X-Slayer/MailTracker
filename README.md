@@ -168,10 +168,21 @@ MongoDB collection setup is needed. When the active history grows beyond about
 14,000 characters, older turns are summarized and saved to the chat session.
 That summary and recent turns are used when you continue the conversation.
 `GROQ_MODEL` must support tool calling. Semantic email search also requires the
-existing Atlas `email_vector_index`.
+existing Atlas `email_vector_index`. Chat replies render common Markdown
+formatting, tables, and links safely in the browser.
 
 Set `TAVILY_API_KEY` in `.env` to enable web search. Keep the key private; if it
 has been exposed, revoke it and use a replacement.
+
+## Last-24-hours brief
+
+The dashboard opens on **Last 24 hours**. Select **Generate highlights** to
+summarize the email summaries already stored in Supabase for the rolling 24-hour
+UTC window. The report groups all matching messages under the six email
+categories and includes overall highlights, actions/deadlines, and the saved
+email summaries. Scrape first if you have not synced recent Gmail messages.
+The latest generated report is saved in MongoDB as
+`mailtracker.daily_briefs`; no extra SQL or manual collection setup is needed.
 
 Install dependencies and run:
 

@@ -23,6 +23,10 @@ from agenticai_mailtracker.chat import (
     list_chat_sessions,
     run_chat_turn,
 )
+from agenticai_mailtracker.daily_brief import (
+    generate_daily_brief,
+    get_latest_daily_brief,
+)
 from agenticai_mailtracker.database import (
     EMAIL_CATEGORIES,
     get_latest_email_date,
@@ -71,6 +75,15 @@ def _serialize_message(message: dict[str, Any]) -> dict[str, Any]:
         "content": message["content"],
         "created_at": message["created_at"].isoformat(),
     }
+
+
+def _serialize_brief(brief: dict[str, Any]) -> dict[str, Any]:
+    result = {key: value for key, value in brief.items() if key != "_id"}
+    for key in ("generated_at", "window_start", "window_end"):
+        value = result.get(key)
+        if isinstance(value, datetime):
+            result[key] = value.isoformat()
+    return result
 
 
 def _missing_scrape_state_table(exc: SupabaseAPIError) -> bool:
@@ -127,6 +140,51 @@ def emails():
             "has_more": result["total"] > page * PAGE_SIZE,
         }
     )
+
+
+@app.get("/api/brief")
+def daily_brief():
+    mongodb_uri = os.getenv("MONGODB_URI", "")
+    if not mongodb_uri:
+        return jsonify({"error": "MONGODB_URI must be set in .env"}), 503
+    try:
+        brief = get_latest_daily_brief(mongodb_uri)
+    except PyMongoError as exc:
+        return jsonify({"error": f"Could not load the saved brief: {exc}"}), 502
+    return jsonify({"brief": _serialize_brief(brief) if brief else None})
+
+
+@app.post("/api/brief/generate")
+def generate_brief():
+    mongodb_uri = os.getenv("MONGODB_URI", "")
+    groq_api_key = os.getenv("GROQ_API_KEY", "")
+    groq_model = os.getenv("GROQ_MODEL", "")
+    if not mongodb_uri or not groq_api_key or not groq_model:
+        return jsonify(
+            {
+                "error": (
+                    "MONGODB_URI, GROQ_API_KEY, and GROQ_MODEL must be set in .env."
+                )
+            }
+        ), 503
+    try:
+        brief = generate_daily_brief(
+            get_supabase_client(),
+            mongodb_uri,
+            groq_model,
+            groq_api_key,
+        )
+    except (
+        GroqError,
+        PyMongoError,
+        SupabaseAPIError,
+        HttpxError,
+        OSError,
+        RuntimeError,
+        ValueError,
+    ) as exc:
+        return jsonify({"error": f"Could not generate the last-24-hours brief: {exc}"}), 502
+    return jsonify({"brief": _serialize_brief(brief)})
 
 
 @app.get("/api/state")

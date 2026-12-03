@@ -112,6 +112,37 @@ def search_email_summaries(
     return records
 
 
+def get_emails_received_between(
+    client: Client,
+    since: datetime,
+    until: datetime,
+) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    page_size = 500
+    offset = 0
+    fields = (
+        "gmail_message_id,subject,sender_name,sender_email,received_at,summary,"
+        "category,important_details,organization,important_dates"
+    )
+    while True:
+        response = (
+            client.table("email_summaries")
+            .select(fields)
+            .gte("received_at", since.isoformat())
+            .lte("received_at", until.isoformat())
+            .order("received_at", desc=True)
+            .range(offset, offset + page_size - 1)
+            .execute()
+        )
+        for record in response.data:
+            if not isinstance(record, dict):
+                raise ValueError("Supabase returned an invalid email record")
+            records.append(dict(record))
+        if len(response.data) < page_size:
+            return records
+        offset += page_size
+
+
 def get_scrape_state(client: Client) -> dict[str, Any] | None:
     response = (
         client.table("scrape_state")
