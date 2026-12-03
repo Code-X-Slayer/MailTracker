@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MailTracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="MailTracker home">
+          <span class="brand-mark">M</span>
+          <span>MailTracker</span>
+        </a>
+
+        <p class="nav-heading">EMAIL CATEGORIES</p>
+        <nav class="category-nav" aria-label="Email categories">
+          <button class="nav-item active" data-category="Jobs and Internships" type="button">
+            <span class="nav-icon">JOB</span><span>Jobs and Internships</span>
+          </button>
+          <button class="nav-item" data-category="Interviews and Assessments" type="button">
+            <span class="nav-icon">INT</span><span>Interviews and Assessments</span>
+          </button>
+          <button class="nav-item" data-category="Applications and Submissions" type="button">
+            <span class="nav-icon">APP</span><span>Applications and Submissions</span>
+          </button>
+          <button class="nav-item" data-category="Newsletters and Updates" type="button">
+            <span class="nav-icon">NEWS</span><span>Newsletters and Updates</span>
+          </button>
+          <button class="nav-item" data-category="Promotions and Offers" type="button">
+            <span class="nav-icon">SALE</span><span>Promotions and Offers</span>
+          </button>
+          <button class="nav-item" data-category="Other" type="button">
+            <span class="nav-icon">OTH</span><span>Other</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <button class="nav-item scrape-nav" id="open-scrape" type="button">
+          <span class="nav-icon">SYNC</span><span>Scrape emails</span>
+        </button>
+        <button class="nav-item chat-nav" id="open-chat" type="button">
+          <span class="nav-icon">CHAT</span><span>Chat assistant</span>
+        </button>
+        <p class="sidebar-note">Your inbox, organized.</p>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOUR EMAIL WORKSPACE</p>
+            <h1 id="page-title">Jobs and Internships</h1>
+          </div>
+          <div class="topbar-mark"><span class="status-dot"></span> Private workspace</div>
+        </header>
+
+        <main>
+          <section id="mail-page">
+            <div class="section-toolbar">
+              <div>
+                <h2>Email summaries</h2>
+                <p id="email-count" class="muted">Loading emails…</p>
+              </div>
+              <label class="sort-control">
+                Sort by
+                <select id="sort-order">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                </select>
+              </label>
+            </div>
+            <div id="email-list" class="email-list" aria-live="polite"></div>
+            <p id="list-error" class="error-message" role="alert" hidden></p>
+            <button id="load-more" class="button button-secondary load-more" type="button" hidden>
+              Load more
+            </button>
+          </section>
+
+          <section id="scrape-page" hidden>
+            <div class="scrape-intro">
+              <span class="scrape-icon">SYNC</span>
+              <div>
+                <p class="eyebrow">INBOX SYNC</p>
+                <h2>Scrape and organize emails</h2>
+                <p class="muted">Fetch emails, summarize them, save them, and create their search vectors.</p>
+              </div>
+            </div>
+
+            <div class="panel scrape-panel">
+              <h3>Choose a start date</h3>
+              <p class="muted">The end date is always today. Previously saved messages are skipped.</p>
+              <form id="scrape-form">
+                <label for="scrape-since">Start date</label>
+                <input id="scrape-since" name="since" type="date" required>
+                <p class="date-range">Through <strong id="scrape-until"></strong> (inclusive)</p>
+                <button id="scrape-button" class="button button-primary" type="submit">
+                  Start scraping
+                </button>
+              </form>
+              <p id="scrape-message" class="scrape-message" aria-live="polite"></p>
+              <div id="scrape-result" class="scrape-result" hidden></div>
+              <p id="scrape-error" class="error-message" role="alert" hidden></p>
+            </div>
+
+            <div class="panel checkpoint-panel">
+              <span class="checkpoint-icon">LAST</span>
+              <div>
+                <h3>Last successful scrape</h3>
+                <p id="last-scrape-info" class="muted">Loading saved progress…</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="chat-page" hidden>
+            <div class="chat-layout">
+              <aside class="chat-sessions-panel">
+                <div class="chat-sessions-heading">
+                  <div>
+                    <h2>Your chats</h2>
+                    <p class="muted">Continue a saved conversation.</p>
+                  </div>
+                  <button id="new-chat" class="button button-secondary" type="button">
+                    New chat
+                  </button>
+                </div>
+                <div id="chat-sessions" class="chat-sessions" aria-label="Saved chats"></div>
+                <p id="chat-sessions-error" class="error-message" role="alert" hidden></p>
+              </aside>
+
+              <div class="chat-panel">
+                <div class="chat-heading">
+                  <div>
+                    <p class="eyebrow">MAILTRACKER ASSISTANT</p>
+                    <h2 id="chat-title">Start a conversation</h2>
+                  </div>
+                  <p class="muted">Ask about your emails or anything else.</p>
+                </div>
+                <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+                  <p class="chat-welcome">
+                    Ask a question. I can look up email summaries, search their meaning,
+                    or search the web when it helps.
+                  </p>
+                </div>
+                <p id="chat-error" class="error-message" role="alert" hidden></p>
+                <form id="chat-form" class="chat-form">
+                  <label class="sr-only" for="chat-input">Your message</label>
+                  <textarea
+                    id="chat-input"
+                    name="message"
+                    maxlength="8000"
+                    rows="2"
+                    placeholder="Ask a question..."
+                    required
+                  ></textarea>
+                  <button id="chat-send" class="button button-primary" type="submit">
+                    Send
+                  </button>
+                </form>
+                <p class="chat-note">Your conversation is saved so you can continue later.</p>
+              </div>
+            </div>
+          </section>
+        </main>
+        <footer class="footer">MailTracker · Email summaries, at a glance</footer>
+      </div>
+    </div>
+  </body>
+</html>

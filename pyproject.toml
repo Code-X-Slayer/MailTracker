@@ -1,0 +1,27 @@
+[project]
+name = "agenticai-mailtracker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Code-X-Slayer", email = "karthikryali2007@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastembed>=0.9.1",
+    "flask>=3.1.3",
+    "httpx>=0.28.1",
+    "langchain-groq>=1.2.1",
+    "pydantic>=2.14.4",
+    "pymongo>=4.20.2",
+    "python-dotenv>=1.2.4",
+    "supabase>=2.34.1",
+]
+
+[project.scripts]
+agenticai-mailtracker = "agenticai_mailtracker.main:main"
+agenticai-mailtracker-web = "agenticai_mailtracker.web:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
