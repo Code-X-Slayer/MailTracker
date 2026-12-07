@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title description">
+  <title id="title">MailTracker daily brief dashboard preview</title>
+  <desc id="description">Illustrative daily brief showing sample highlights and actions.</desc>
+  <rect width="1440" height="760" fill="#f4f5fb"/>
+  <rect width="250" height="760" fill="#232849"/>
+  <rect x="28" y="28" width="40" height="40" rx="12" fill="#6660f5"/>
+  <text x="48" y="55" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="700">M</text>
+  <text x="82" y="55" fill="#fff" font-family="Arial, sans-serif" font-size="21" font-weight="700">MailTracker</text>
+  <text x="28" y="124" fill="#aeb4d1" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">DAILY BRIEF</text>
+  <rect x="16" y="140" width="218" height="44" rx="11" fill="#5b56eb"/>
+  <text x="48" y="167" fill="#fff" font-family="Arial, sans-serif" font-size="14">Last 24 hours</text>
+  <text x="28" y="222" fill="#aeb4d1" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">EMAIL CATEGORIES</text>
+  <text x="48" y="263" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Jobs and Internships</text>
+  <text x="48" y="307" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Interviews and Assessments</text>
+  <text x="48" y="351" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Applications and Submissions</text>
+  <text x="48" y="395" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Newsletters and Updates</text>
+  <text x="48" y="439" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Promotions and Offers</text>
+  <text x="48" y="483" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Other</text>
+  <path d="M22 516H228" stroke="#424967"/>
+  <text x="48" y="555" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Scrape emails</text>
+  <text x="48" y="599" fill="#e2e5f2" font-family="Arial, sans-serif" font-size="14">Chat assistant</text>
+  <text x="28" y="730" fill="#aeb4d1" font-family="Arial, sans-serif" font-size="13">Your inbox, organized.</text>
+  <rect x="250" width="1190" height="110" fill="#fff"/>
+  <text x="310" y="39" fill="#9299b5" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">YOUR EMAIL WORKSPACE</text>
+  <text x="310" y="77" fill="#17203e" font-family="Arial, sans-serif" font-size="29" font-weight="700">Last 24 hours</text>
+  <rect x="1250" y="28" width="150" height="38" rx="19" fill="#fff" stroke="#e5e7f0"/>
+  <circle cx="1270" cy="47" r="4" fill="#48c69a"/>
+  <text x="1283" y="52" fill="#69718d" font-family="Arial, sans-serif" font-size="12">Private workspace</text>
+  <text x="355" y="162" fill="#9299b5" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">ROLLING 24-HOUR WINDOW</text>
+  <text x="355" y="198" fill="#17203e" font-family="Arial, sans-serif" font-size="25" font-weight="700">Recent highlights</text>
+  <text x="355" y="225" fill="#7b839e" font-family="Arial, sans-serif" font-size="14">Review important updates already summarized by MailTracker.</text>
+  <rect x="1180" y="174" width="160" height="44" rx="10" fill="#5b56eb"/>
+  <text x="1204" y="201" fill="#fff" font-family="Arial, sans-serif" font-size="14" font-weight="700">Generate highlights</text>
+  <rect x="355" y="257" width="990" height="340" rx="14" fill="#fff" stroke="#e7e9f1"/>
+  <text x="382" y="297" fill="#17203e" font-family="Arial, sans-serif" font-size="18" font-weight="700">At a glance</text>
+  <text x="382" y="331" fill="#4d5877" font-family="Arial, sans-serif" font-size="14">A sample interview invitation and a new internship opportunity arrived.</text>
+  <text x="382" y="354" fill="#4d5877" font-family="Arial, sans-serif" font-size="14">One message includes a response deadline to review.</text>
+  <text x="382" y="397" fill="#17203e" font-family="Arial, sans-serif" font-size="14" font-weight="700">Important highlights</text>
+  <circle cx="391" cy="426" r="3" fill="#5b56eb"/>
+  <text x="405" y="431" fill="#4d5877" font-family="Arial, sans-serif" font-size="14">Example Labs invited you to interview for a sample role.</text>
+  <circle cx="391" cy="456" r="3" fill="#5b56eb"/>
+  <text x="405" y="461" fill="#4d5877" font-family="Arial, sans-serif" font-size="14">A summer internship application window is open.</text>
+  <text x="865" y="397" fill="#17203e" font-family="Arial, sans-serif" font-size="14" font-weight="700">Actions and deadlines</text>
+  <circle cx="874" cy="426" r="3" fill="#5b56eb"/>
+  <text x="888" y="431" fill="#4d5877" font-family="Arial, sans-serif" font-size="14">Review the interview details and confirm availability.</text>
+  <circle cx="874" cy="456" r="3" fill="#5b56eb"/>
+  <text x="888" y="461" fill="#4d5877" font-family="Arial, sans-serif" font-size="14">Check the sample application deadline.</text>
+  <rect x="355" y="617" width="990" height="58" rx="12" fill="#fff" stroke="#e7e9f1"/>
+  <text x="380" y="652" fill="#17203e" font-family="Arial, sans-serif" font-size="15" font-weight="700">Email categories</text>
+  <text x="505" y="652" fill="#7b839e" font-family="Arial, sans-serif" font-size="14">Jobs · Interviews · Applications · Newsletters · Promotions · Other</text>
+  <text x="355" y="714" fill="#9299b5" font-family="Arial, sans-serif" font-size="12">Illustrative preview · synthetic sample content</text>
+</svg>
